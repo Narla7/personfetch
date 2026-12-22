@@ -261,13 +261,5 @@ def portrait_from_path_braille(
 
 
 def fallback_logo() -> list[str]:
-    """A friendly placeholder face shown when no portrait image is set."""
-    return [
-        "   ▄▄▄▄▄▄   ",
-        " ▄█████████▄ ",
-        "███▀▀███▀▀███",
-        "███    █   ██",
-        "███▄  ▄█▄▄███",
-        " ▀█████████▀ ",
-        "   ▀▀▀▀▀▀▀   ",
-    ]
+    return []
+
