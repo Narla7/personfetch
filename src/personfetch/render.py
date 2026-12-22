@@ -1,6 +1,4 @@
-"""Render the profile card: portrait + fastfetch-style keys."""
-
-from __future__ import annotations
+"from __future__ import annotations
 
 import shutil
 from pathlib import Path
@@ -14,11 +12,10 @@ def hex_to_rgb(hexcolor: str) -> tuple[int, int, int]:
     h = hexcolor.lstrip("#")
     if len(h) == 3:
         h = "".join(c * 2 for c in h)
-    return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4))  # type: ignore[return-value]
+    return tuple(int(h[i : i + 2], 16) for i in (0, 2, 4))
 
 
 def ansi_fg(hexcolor: str) -> str:
-    """ANSI foreground sequence for a hex color (truecolor or 256 fallback)."""
     r, g, b = hex_to_rgb(hexcolor)
     if image_mod.supports_truecolor():
         return f"\033[38;2;{r};{g};{b}m"
@@ -27,7 +24,6 @@ def ansi_fg(hexcolor: str) -> str:
 
 
 def pad_ansi(line: str, width: int) -> str:
-    """Right-pad a string, ignoring ANSI escape codes when measuring width."""
     pad = width - image_mod.visible_len(line)
     if pad > 0:
         return line + " " * pad
@@ -60,13 +56,6 @@ def _build_logo(
 
 
 def render(profile: dict, width: int | None = None, mode: str = "auto") -> str:
-    """Render a profile as a fastfetch-style card.
-
-    ``mode``: "auto" (the profile's ``image_mode`` style, half-blocks by
-    default), "kitty" (explicit --kitty-image: full-color transmission),
-    "braille" (force the 2x-detailed braille renderer), "ascii" (force
-    classic half-blocks).
-    """
     term_w, _ = shutil.get_terminal_size((80, 24))
     if width is None:
         width = term_w
@@ -87,9 +76,6 @@ def render(profile: dict, width: int | None = None, mode: str = "auto") -> str:
         colored_label = ansi_fg(color) + label + "\033[0m"
         info_lines.append(f"{colored_label}{separator} {value}")
 
-    # Kitty graphics path: full-color image transmitted over the protocol.
-    # Only used when explicitly forced with ``mode="kitty"`` (--kitty-image);
-    # the default render is the classic half-block art.
     from . import kitty as kitty_mod
 
     image_path = profile.get("image_path")
@@ -119,7 +105,6 @@ def render(profile: dict, width: int | None = None, mode: str = "auto") -> str:
 
     info_width = max((image_mod.visible_len(line) for line in info_lines), default=0)
 
-    # Shrink the logo until everything fits side-by-side.
     while actual_logo_width + gutter + info_width > width and logo_width > 10:
         logo_width -= 2
         logo = _build_logo(profile, palette, logo_width, image_mode=image_mode)
